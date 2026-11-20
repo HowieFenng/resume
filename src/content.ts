@@ -260,7 +260,7 @@ export const content: Record<Lang, LocaleContent> = {
     ],
   },
   en: {
-    role: 'Web3 Frontend Engineer',
+    role: 'Web3 Engineer',
     summary: [
       'Graduated in 2014 with a bachelor’s degree in Software Engineering (Java), with 10+ years of React frontend development and experience managing a frontend team of 5.',
       'Focused on the React ecosystem, and proficient in the React stack, state management, and engineering architecture. The last five years have been in Web3 DApps and DEX decentralized trading, covering EVM multi-chain, contract interaction, on-chain signing, and cross-chain logic, with the ability to build large, complex React applications from scratch and carry them through modularization and performance optimization.',
@@ -304,7 +304,7 @@ export const content: Record<Lang, LocaleContent> = {
     jobs: [
       {
         company: 'tt-group',
-        title: 'Frontend Engineer, Architecture',
+        title: 'Technical Architect',
         start: '2026/05',
         end: 'present',
         stack: 'React + Redux + TypeScript + Tauri',
