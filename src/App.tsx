@@ -21,6 +21,21 @@ function joinList(items: string[], lang: Lang) {
   return items.join(lang === 'zh' ? '、' : ', ')
 }
 
+function renderPoint(point: string, links?: { phrase: string; href: string }[]) {
+  const link = links?.find((item) => point.includes(item.phrase))
+  if (!link) return point
+  const index = point.indexOf(link.phrase)
+  return (
+    <>
+      {point.slice(0, index)}
+      <a href={link.href} target="_blank" rel="noreferrer">
+        {link.phrase}
+      </a>
+      {point.slice(index + link.phrase.length)}
+    </>
+  )
+}
+
 export function App({ lang }: { lang: Lang }) {
   const t = content[lang]
 
@@ -78,7 +93,7 @@ export function App({ lang }: { lang: Lang }) {
               <strong>{group.label}</strong>
               {t.labels.colon}
               {group.items ? joinList(group.items, lang) : null}
-              {group.items && group.detail ? ' ' : null}
+              {group.items && group.detail ? (lang === 'zh' ? '。' : '. ') : null}
               {group.detail}
             </p>
           ))}
@@ -124,7 +139,7 @@ export function App({ lang }: { lang: Lang }) {
                           <li key={project.name}>
                             <strong>{project.name}</strong>
                             {t.labels.colon}
-                            {project.points[0]}
+                            {renderPoint(project.points[0], project.links)}
                           </li>
                         ) : (
                           <li key={project.name}>
@@ -132,7 +147,7 @@ export function App({ lang }: { lang: Lang }) {
                             {t.labels.colon}
                             <ul>
                               {project.points.map((point) => (
-                                <li key={point}>{point}</li>
+                                <li key={point}>{renderPoint(point, project.links)}</li>
                               ))}
                             </ul>
                           </li>

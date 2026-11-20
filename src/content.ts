@@ -21,9 +21,21 @@ export const keywords = [
   'Solana',
 ]
 
+type TextLink = {
+  phrase: string
+  href: string
+}
+
 type Project = {
   name: string
   points: string[]
+  /** Phrases inside points that should render as links. */
+  links?: TextLink[]
+}
+
+const dexWidget: TextLink = {
+  phrase: '@okxweb3/dex-widget',
+  href: 'https://github.com/okx/dex-widget/tree/develop',
 }
 
 type SkillGroup = {
@@ -71,8 +83,8 @@ export const content: Record<Lang, LocaleContent> = {
   zh: {
     role: 'Web3 前端工程师',
     summary: [
-      '2014 年软件工程（Java 方向）本科毕业，拥有 10 年以上 React 体系前端研发与团队管理经验。',
-      '专注于 React 技术生态，熟练掌握 React 全家桶、状态管理、工程化架构设计。近 5 年从事 Web3 DApp、DEX 去中心化交易领域，熟悉 EVM 多链、合约交互、链上签名与跨链逻辑，具备基于 React 从零搭建大型复杂应用、模块化拆分、性能优化、多端复用的全链路落地能力。',
+      '2014 年软件工程（Java 方向）本科毕业，拥有 10 年以上 React 体系前端研发经验，并有 5 人前端团队的管理经验。',
+      '专注于 React 技术生态，熟练掌握 React 全家桶、状态管理、工程化架构设计。近 5 年从事 Web3 DApp、DEX 去中心化交易领域，熟悉 EVM 多链、合约交互、链上签名与跨链逻辑，具备基于 React 从零搭建大型复杂应用、模块化拆分、性能优化的全链路落地能力。',
     ],
     present: '至今',
     keywordsLabel: '技术关键字',
@@ -92,25 +104,21 @@ export const content: Record<Lang, LocaleContent> = {
     skillGroups: [
       {
         label: '前端开发',
-        items: ['TypeScript', 'React', 'Redux', 'MobX', 'Node.js', 'Webpack'],
+        items: ['TypeScript', 'React', 'Redux', 'MobX', 'Webpack', 'Node.js'],
       },
       {
-        label: 'Web3 技术',
-        items: ['ethers.js', 'web3.js'],
+        label: 'Web3',
+        items: ['ethers.js', 'web3.js', 'EVM', 'Solana'],
+        detail: '合约集成、交易生命周期、Gas 估算与优化、链上签名与跨链。',
       },
       {
-        label: '链上交互',
-        detail: '深入掌握智能合约集成、交易生命周期管理、Gas 估算与优化，以及链上签名流程。',
+        label: '工程化',
+        items: ['SDK', 'Tauri', 'CI/CD'],
       },
       {
-        label: 'AI 开发效能',
-        detail:
-          '基于 Cursor、Claude Code 等 AI Coding Agent 搭建项目级 AI 开发工作流，辅助完成需求分析、Tech Plan、代码实现，提升研发效率。',
-      },
-      {
-        label: '协作与工具',
-        items: ['Git', 'Jira', 'Figma', 'Slack', 'CI/CD'],
-        detail: '实践经验丰富。',
+        label: 'AI 研发',
+        items: ['Cursor', 'Claude Code'],
+        detail: '项目级 Rules、Commands，以及从需求到实现的研发流程。',
       },
     ],
     jobs: [
@@ -121,13 +129,12 @@ export const content: Record<Lang, LocaleContent> = {
         end: 'present',
         stack: 'React + Redux + TypeScript + Tauri',
         intro:
-          '负责团队前端基建建设、页面性能优化、技术架构迭代，同时承接核心业务需求开发。',
+          '负责多商户合约交易产品的前端基建建设、页面性能优化与技术架构迭代，同时承接核心业务需求开发。',
         highlights: [
           '推动项目架构升级，优化 Webpack 打包策略，落地 TypeScript 3.x 至 5.x 全量升级，统一类型规范，消除长期存在的类型报错隐患。',
-          '建设 AI Coding Workflow，规范项目 rules，搭建开发工作流，提升开发效率。',
-          '搭建内部工作流自动化工具，减少重复人工操作，改善团队开发体验。',
+          '推动 AI 工具在团队研发中的工程化落地，构建标准化 AI Coding Workflow，沉淀可复用的项目上下文、开发规范及工作流，提升研发效率与代码质量。',
+          '搭建提交前的 lint / 类型检查自动化，减少重复人工操作，改善团队开发体验。',
           '开发静态资源检测脚本，自动化排查 SVG 图片重复引入问题，降低包体积冗余。',
-          '改造多商户动态主题模式，重构 MUI Theme 调用逻辑，提升主题渲染稳定性与可维护性。',
         ],
         projects: [
           {
@@ -135,25 +142,28 @@ export const content: Record<Lang, LocaleContent> = {
             points: [
               '将原有合约交易项目迁移至 Tauri APP。',
               '重构 WebSocket 部分，实现实时行情及交易数据展示模块，处理盘口、最新成交、标记价格、资金费率、持仓及订单状态等高频数据更新。',
-              '构建 Token 领域模型，优化交易中的高精度计算问题，引入 BigNumber / Big.js 等方案处理价格、数量、保证金及盈亏等计算，避免 JavaScript 浮点数精度问题。',
+              '为交易代币建立数值模型，用 BigNumber / Big.js 处理价格、数量、保证金和盈亏，避免 JavaScript 浮点数精度问题。',
               '基于 React + Redux 等技术栈进行交易模块组件化及状态管理设计，抽象通用交易组件和业务逻辑，提升多交易对、多合约场景下的开发复用效率。',
             ],
           },
           {
             name: 'Legacy Code Upgrade',
-            points: ['迁移老项目，更新打包配置、npm 包管理，修复 lint、ts check 等问题。'],
+            points: ['迁移老项目，整理 npm 包管理，并修复遗留的 lint 问题。'],
           },
           {
             name: 'AI Coding Workflow',
             points: [
-              '基于 Cursor / Claude Code 搭建项目级 Vibe Coding 工作流，通过 Rules、Commands、Context Engineering 将项目架构、技术规范、业务规则及开发流程结构化，使 AI 能够快速建立项目上下文。',
-              '建立 Requirement Analysis → Tech Plan → Implementation → Testing → Review → Refactoring 的 Agent 开发流程，让 AI 从单纯的代码生成工具升级为参与完整研发流程的 Coding Agent。',
-              '将项目中的通用开发经验、编码规范及问题排查方案沉淀为可复用的 AI Rules / Commands，降低重复沟通成本，提高 AI 生成代码的一致性与可维护性。',
+              '项目上下文体系建设：基于 Cursor / Claude Code，梳理项目架构、技术规范及业务规则，通过 Rules 和 Context Engineering 构建结构化项目上下文。',
+              '开发流程建设：建立 Requirement Analysis → Tech Plan → Implementation → Testing → Review → Refactoring 标准化工作流，引导 AI 完成从需求分析到代码交付的完整研发流程。',
+              'AI 开发资产沉淀：将通用开发规范、业务经验及问题排查方案封装为可复用的 Rules / Commands / Skills，提升 AI 代码生成的一致性与可维护性。',
             ],
           },
           {
             name: 'User UI Editor',
-            points: ['开发可视化 UI 主题编辑器，赋能运营快速配置商户专属界面风格。'],
+            points: [
+              '改造多商户动态主题模式，重构 MUI Theme 调用逻辑，提升主题渲染稳定性与可维护性。',
+              '开发可视化 UI 主题编辑器，赋能运营快速配置商户专属界面风格。',
+            ],
           },
         ],
       },
@@ -166,16 +176,16 @@ export const content: Record<Lang, LocaleContent> = {
         intro:
           '作为核心研发人员负责 OKX Web3 DEX Swap 产品的前端开发与架构设计，实现高性能、多链互通的代币兑换流程。',
         highlights: [
-          '负责 Swap 模块从架构设计到实现落地，覆盖单链、跨链、Instant Trade、Widget、插件及收费逻辑等功能。',
+          '负责 Swap 模块从架构设计到实现落地，覆盖单链与跨链的代币兑换链路。',
           '深入链上交互逻辑（合约集成、签名交易、事件管理、订单流程），支持多网络交易。',
-          '与后端和智能合约团队协作，统一接口与数据规范，提升模块复用率与可维护性。',
+          '与后端和智能合约团队协作，统一接口与数据规范，提高模块可维护性。',
           '维护 Cursor prompt 规范，辅助业务逻辑开发、代码规范校验与单元测试体系完善，标准化研发流程，提升交付质量与迭代效率。',
           '推动国际化（i18n）与响应式优化，显著提升全球用户体验。',
         ],
         projects: [
           {
             name: 'DEX Swap 核心模块',
-            points: ['实现多链收费/返佣功能，支持动态网络费率配置。'],
+            points: ['实现单链、跨链交易，多链收费/返佣功能，支持动态网络费率配置。'],
           },
           {
             name: 'OKX Wallet Swap 插件版',
@@ -183,10 +193,11 @@ export const content: Record<Lang, LocaleContent> = {
           },
           {
             name: 'Instant Trade（Solana 即时交易）',
-            points: ['从 0 到 1 搭建交易能力，支持 Solana 链及静默签名机制。'],
+            points: ['从 0 到 1 搭建交易能力，支持 Solana 链，以及免逐笔弹窗的静默签名。'],
           },
           {
             name: 'OKX DEX Widget SDK',
+            links: [dexWidget],
             points: [
               '开发并维护 @okxweb3/dex-widget 官方 SDK，支持默认币对配置、Swap/Bridge 自定义参数、DApp 钱包交互与订单推送功能。',
             ],
@@ -220,7 +231,7 @@ export const content: Record<Lang, LocaleContent> = {
             ],
           },
           {
-            name: 'CS 客户端与浏览器插件',
+            name: '密码管理客户端与浏览器插件',
             points: [
               '基于 Electron 实现跨端密码加密存储与应用唤起逻辑。',
               '开发 Chrome 与 IE 插件版本（Chrome 插件已上架应用市场）。',
@@ -251,8 +262,8 @@ export const content: Record<Lang, LocaleContent> = {
   en: {
     role: 'Web3 Frontend Engineer',
     summary: [
-      'Graduated in 2014 with a bachelor’s degree in Software Engineering (Java), with 10+ years of React frontend development and team management.',
-      'Focused on the React ecosystem, and proficient in the React stack, state management, and engineering architecture. The last five years have been in Web3 DApps and DEX decentralized trading, covering EVM multi-chain, contract interaction, on-chain signing, and cross-chain logic, with the ability to build large, complex React applications from scratch and carry them through modularization, performance optimization, and multi-end reuse.',
+      'Graduated in 2014 with a bachelor’s degree in Software Engineering (Java), with 10+ years of React frontend development and experience managing a frontend team of 5.',
+      'Focused on the React ecosystem, and proficient in the React stack, state management, and engineering architecture. The last five years have been in Web3 DApps and DEX decentralized trading, covering EVM multi-chain, contract interaction, on-chain signing, and cross-chain logic, with the ability to build large, complex React applications from scratch and carry them through modularization and performance optimization.',
     ],
     present: 'Present',
     keywordsLabel: 'Keywords',
@@ -272,26 +283,22 @@ export const content: Record<Lang, LocaleContent> = {
     skillGroups: [
       {
         label: 'Frontend development',
-        items: ['TypeScript', 'React', 'Redux', 'MobX', 'Node.js', 'Webpack'],
+        items: ['TypeScript', 'React', 'Redux', 'MobX', 'Webpack', 'Node.js'],
       },
       {
-        label: 'Web3 technologies',
-        items: ['ethers.js', 'web3.js'],
-      },
-      {
-        label: 'On-chain interaction',
+        label: 'Web3',
+        items: ['ethers.js', 'web3.js', 'EVM', 'Solana'],
         detail:
-          'Deep command of smart-contract integration, transaction lifecycle management, gas estimation and optimization, and the on-chain signing flow.',
+          'Contract integration, transaction lifecycle, gas estimation and optimization, on-chain signing, and cross-chain flows.',
       },
       {
-        label: 'AI development efficiency',
-        detail:
-          'Built project-level AI development workflows with AI coding agents such as Cursor and Claude Code, assisting requirements analysis, tech plans, and implementation, and raising engineering efficiency.',
+        label: 'Engineering',
+        items: ['SDK', 'Tauri', 'CI/CD'],
       },
       {
-        label: 'Collaboration and tools',
-        items: ['Git', 'Jira', 'Figma', 'Slack', 'CI/CD'],
-        detail: 'Extensive hands-on experience.',
+        label: 'AI engineering',
+        items: ['Cursor', 'Claude Code'],
+        detail: 'Project-level Rules and Commands, from requirements through implementation.',
       },
     ],
     jobs: [
@@ -302,13 +309,12 @@ export const content: Record<Lang, LocaleContent> = {
         end: 'present',
         stack: 'React + Redux + TypeScript + Tauri',
         intro:
-          'Responsible for the team’s frontend infrastructure, page performance, and architecture iteration, while also delivering core product work.',
+          'Responsible for the team’s frontend infrastructure, page performance, and architecture iteration for a multi-merchant contract-trading product, while also delivering core product work.',
         highlights: [
           'Drove the architecture upgrade, optimized the Webpack bundling strategy, and completed a full TypeScript 3.x to 5.x migration, unifying type conventions and removing long-standing type-error risk.',
-          'Built the AI Coding Workflow, standardized project rules, and set up the development workflow to raise engineering efficiency.',
-          'Built internal workflow automation tools, cutting repetitive manual work and improving the team’s development experience.',
+          'Drove the engineering rollout of AI tools in team development, built a standardized AI Coding Workflow, and captured reusable project context, development standards, and workflows, improving engineering efficiency and code quality.',
+          'Built pre-commit automation for lint and type checks, cutting repetitive manual work and improving the team’s development experience.',
           'Wrote a static-asset check script that automatically finds duplicate SVG imports and reduces package bloat.',
-          'Reworked multi-merchant dynamic theming and refactored MUI Theme usage, improving theme rendering stability and maintainability.',
         ],
         projects: [
           {
@@ -316,27 +322,26 @@ export const content: Record<Lang, LocaleContent> = {
             points: [
               'Migrated the existing contract-trading product to a Tauri app.',
               'Rebuilt the WebSocket layer and the live market and trading data views, handling high-frequency updates for the order book, latest trades, mark price, funding rate, positions, and order status.',
-              'Built a Token domain model and addressed high-precision calculation in trading, introducing BigNumber / Big.js for price, quantity, margin, and PnL to avoid JavaScript floating-point precision issues.',
+              'Built a numeric model for traded tokens, using BigNumber / Big.js for price, quantity, margin, and PnL to avoid JavaScript floating-point precision issues.',
               'Designed trading-module components and state management with React and Redux, extracting shared trading components and business logic to improve reuse across multiple pairs and contracts.',
             ],
           },
           {
             name: 'Legacy Code Upgrade',
-            points: [
-              'Migrated a legacy project, updated the build configuration and npm package management, and fixed lint and ts check issues.',
-            ],
+            points: ['Migrated a legacy project, updated npm package management, and fixed the remaining lint issues.'],
           },
           {
             name: 'AI Coding Workflow',
             points: [
-              'Built a project-level vibe-coding workflow on Cursor / Claude Code. Through Rules, Commands, and context engineering, structured the architecture, technical standards, business rules, and development process so the AI can establish project context quickly.',
-              'Established an agent development flow of Requirement Analysis → Tech Plan → Implementation → Testing → Review → Refactoring, moving the AI from a code-generation tool to a coding agent that takes part in the full engineering process.',
-              'Turned shared development experience, coding standards, and debugging playbooks into reusable AI Rules / Commands, lowering repeated communication cost and making generated code more consistent and maintainable.',
+              'Project context system: On Cursor / Claude Code, organized the architecture, technical standards, and business rules, and built structured project context through Rules and Context Engineering.',
+              'Development process: Established a standardized workflow of Requirement Analysis → Tech Plan → Implementation → Testing → Review → Refactoring, guiding the AI from requirements analysis through code delivery.',
+              'AI development assets: Packaged shared development standards, domain knowledge, and debugging playbooks into reusable Rules / Commands / Skills, making generated code more consistent and maintainable.',
             ],
           },
           {
             name: 'User UI Editor',
             points: [
+              'Reworked multi-merchant dynamic theming and refactored MUI Theme usage, improving theme rendering stability and maintainability.',
               'Built a visual UI theme editor so operations staff can quickly configure a merchant-specific interface.',
             ],
           },
@@ -351,29 +356,34 @@ export const content: Record<Lang, LocaleContent> = {
         intro:
           'As a core engineer, responsible for frontend development and architecture of the OKX Web3 DEX Swap product, delivering a high-performance, multi-chain token swap flow.',
         highlights: [
-          'Owned the Swap module from architecture through implementation, covering single-chain, cross-chain, Instant Trade, the widget, the plugin, and fee logic.',
+          'Was responsible for the Swap module from architecture through implementation, covering single-chain and cross-chain token swap flows.',
           'Went deep on on-chain interaction, including contract integration, signed transactions, event handling, and the order flow, with support for trading across multiple networks.',
-          'Worked with backend and smart-contract teams to unify APIs and data conventions, raising module reuse and maintainability.',
-          'Maintained the Cursor prompt guide, supporting business-logic development, code-standard checks, and the unit-test setup, and standardizing the engineering process to improve delivery quality and iteration speed.',
+          'Worked with backend and smart-contract teams to unify APIs and data conventions, improving maintainability across modules.',
+          'Maintained the Cursor prompt standards, supporting business-logic development and code-standard checks, strengthened the unit-test system, and standardized the engineering process to improve delivery quality and iteration speed.',
           'Drove internationalization (i18n) and responsive improvements, significantly improving the experience for users worldwide.',
         ],
         projects: [
           {
             name: 'DEX Swap core module',
-            points: ['Implemented multi-chain fees and rebates, with dynamic per-network fee configuration.'],
+            points: [
+              'Implemented single-chain and cross-chain trading, multi-chain fees and rebates, and dynamic per-network fee configuration.',
+            ],
           },
           {
             name: 'OKX Wallet Swap plugin',
             points: [
-              'Connected the wallet-plugin environment with the DEX module, raised isomorphic reuse to 70%+, and improved trade confirmation and user prompts.',
+              'Connected the wallet-plugin environment with the DEX module, raised shared code between the wallet extension and the web DEX to 70%+, and improved trade confirmation and in-product messages.',
             ],
           },
           {
             name: 'Instant Trade (Solana instant trading)',
-            points: ['Built the trading capability from zero, with support for the Solana chain and silent signing.'],
+            points: [
+              'Built the trading capability from zero, with support for the Solana chain and silent signing that skips the per-trade confirmation popup.',
+            ],
           },
           {
             name: 'OKX DEX Widget SDK',
+            links: [dexWidget],
             points: [
               'Developed and maintained the official @okxweb3/dex-widget SDK, including default pair configuration, custom Swap/Bridge parameters, DApp wallet interaction, and order push.',
             ],
@@ -407,7 +417,7 @@ export const content: Record<Lang, LocaleContent> = {
             ],
           },
           {
-            name: 'CS client and browser extensions',
+            name: 'Password-management client and browser extensions',
             points: [
               'Used Electron for cross-platform encrypted password storage and application launch.',
               'Built Chrome and IE extension versions. The Chrome extension was listed on the extension store.',

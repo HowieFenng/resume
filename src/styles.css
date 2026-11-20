@@ -178,4 +178,9 @@ h1 {
   a {
     text-decoration: none;
   }
+
+  .bullets a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-weight: 400;
+  }
 }
