@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jason Fenng · Web3 交易前端架构</title>
+    <meta
+      name="description"
+      content="2014 年软件工程（Java 方向）本科毕业，拥有 10 年以上 React 体系前端研发与团队管理经验。近 5 年从事 Web3 DApp 与 DEX 去中心化交易。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://howie.github.io/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://howie.github.io/?lang=zh" />
+    <link rel="alternate" hreflang="en" href="https://howie.github.io/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://howie.github.io/" />
+    <meta property="og:title" content="Jason Fenng · Web3 交易前端架构" />
+    <meta
+      property="og:description"
+      content="2014 年软件工程（Java 方向）本科毕业，拥有 10 年以上 React 体系前端研发与团队管理经验。近 5 年从事 Web3 DApp 与 DEX 去中心化交易。"
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://howie.github.io/" />
+    <meta property="og:locale" content="zh_CN" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jason Fenng",
+        "email": "jason.fenng@gmail.com",
+        "url": "https://howie.github.io/",
+        "jobTitle": "Web3 交易前端架构",
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "DEX",
+          "EVM",
+          "Multi-chain",
+          "Wallet",
+          "SDK",
+          "Redux",
+          "Tauri",
+          "Solana",
+          "ethers.js",
+          "web3.js",
+          "MobX",
+          "Webpack"
+        ]
+      }
+    </script>
+    <script>
+      ;(function () {
+        var query = new URLSearchParams(location.search).get('lang')
+        var saved = null
+        try {
+          saved = localStorage.getItem('jason-lang')
+        } catch (e) {}
+        var browserZh = (navigator.language || '').toLowerCase().indexOf('zh') === 0
+        var lang = query === 'en' || query === 'zh' ? query : saved === 'en' || saved === 'zh' ? saved : browserZh ? 'zh' : 'en'
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN'
+        document.documentElement.dataset.lang = lang
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
