@@ -14,7 +14,9 @@ function formatEnd(end: string, present: string) {
 }
 
 function languageHref(next: Lang) {
-  return next === 'en' ? '/?lang=en' : '/?lang=zh'
+  const base = import.meta.env.BASE_URL
+  const path = base.endsWith('/') ? base : `${base}/`
+  return `${path}?lang=${next}`
 }
 
 function joinList(items: string[], lang: Lang) {
